@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Pablos Atelier</title>
+<meta name="description" content="Organizer in deiner Farbe, dazu Design, mechanische Teile und Druck nach deiner Idee.">
+<meta property="og:title" content="Pablos Atelier">
+<meta property="og:description" content="Organizer in deiner Farbe, dazu Design, mechanische Teile und Druck nach deiner Idee.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="film/quer/start.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="film/hoch/start.webp" media="(max-aspect-ratio:9999/10000)" fetchpriority="high">
+<link rel="stylesheet" href="css/shop.css?v=3f0c18d8e2">
+</head>
+<body>
+<header id="kopf" class="gross">
+  <a class="logo" href="#story">Pablos <i>Atelier</i></a>
+  <nav aria-label="Hauptmenü"><a href="#konf">Organizer</a><a href="#leistungen">Leistungen</a><a href="#rechner">Druckpreis</a><a href="#anfrage">Anfrage</a></nav>
+  <button id="bagBtn" type="button">Tasche (<span id="anz">0</span>)</button>
+</header>
+
+<main>
+<section id="story" aria-label="Der Organizer">
+  <div id="stage">
+    <h1 id="marke">Pablos <i>Atelier</i></h1>
+    <canvas id="cv" role="img" aria-label="Schwarzer Organizer mit weißem Innenraum. Beim Scrollen baut ein Druckkopf ihn ab und wieder auf."></canvas>
+    <div class="auf spaet da" id="auf"><p>Ein Platz für Fernbedienung, Kopfhörer und Kleinkram.<span id="runter">Nach unten scrollen</span></p><a class="btn hell" href="#konf">Zum Organizer</a></div>
+    <img id="ersatz" alt="Organizer in deiner Farbe">
+    <div id="sicht" class="spaet" role="group" aria-label="Ansicht"></div>
+    <div id="wahl" class="spaet">
+      <div class="oben"><h2>Organizer<small>Zwei Fächer, 12 × 6,5 × 7 cm</small></h2>
+      <p class="preis"><span class="pr"></span> <small><a href="versand.html">zzgl. Versand</a><span class="steuer"></span></small></p></div>
+      <p class="meld" id="pause" hidden></p>
+      <div class="zeile"><div class="kopf"><span>Außen</span><b id="kName"></b></div><div class="punkte" id="kPunkte"></div></div>
+      <div class="zeile"><div class="kopf"><span>Innen</span><b id="iName"></b></div><div class="punkte" id="iPunkte"></div></div>
+      <div class="zeile kopf"><span>Stückzahl</span><span class="stk"><button type="button" id="minus" aria-label="Weniger">−</button><output id="menge">1</output><button type="button" id="plus" aria-label="Mehr">+</button></span></div>
+      <button class="btn" id="kauf" type="button">In die Tasche</button>
+      <button class="link" type="button" data-wunsch style="margin-top:6px">Andere Farbe anfragen</button>
+    </div>
+  </div>
+  <div id="konf"></div>
+</section>
+
+<section id="raum"><img src="img/wohnzimmer.webp" loading="lazy" alt="Schwarzer Organizer mit Fernbedienung und Kopfhörer-Case auf einem Couchtisch">
+  <div class="wrap"><h2>Gemacht für den <i>Couchtisch</i></h2><dl><div><dt>Maße</dt><dd>12 × 6,5 × 7 cm</dd></div><div><dt>Oberfläche</dt><dd>Matt, fein gerillt</dd></div><div><dt>Aufteilung</dt><dd>Zwei Fächer</dd></div></dl></div>
+</section>
+
+<section class="band" id="leistungen"><div class="wrap">
+  <div class="titel"><h2>Nach deiner <i>Idee</i></h2><p>Dein Teil gibt es noch nicht? Frag alles zusammen an oder nur den Schritt, der dir fehlt.</p></div>
+  <div class="drei">
+    <a href="#anfrage" data-art="1"><figure><img src="img/linien.svg" loading="lazy" alt="Linienzeichnung des Organizers"></figure><div class="kopf"><h3>Design</h3><span>auf Anfrage</span></div><p>Du beschreibst, was fehlt oder stört. Daraus wird ein Entwurf, der zu deinem Raum passt.</p></a>
+    <a href="#anfrage" data-art="2"><figure><img src="img/rad.webp" loading="lazy" alt="Zwei ineinandergreifende Zahnräder"></figure><div class="kopf"><h3>Mechanische Teile</h3><span>auf Anfrage</span></div><p>Halter, Gehäuse, Adapter: maßgenau konstruiert, nach deinen Maßen oder einem Musterteil.</p></a>
+    <a href="#rechner"><figure class="rot"><img src="img/druck.webp" loading="lazy" alt="Organizer während der Fertigung"></figure><div class="kopf"><h3>3D-Druck</h3><span>Preis sofort</span></div><p>Du hast schon eine Datei? Der Preisrechner zeigt dir direkt, was der Druck ungefähr kostet.</p></a>
+  </div>
+</div></section>
+
+<section class="band" id="rechner"><div class="wrap">
+  <div class="titel"><h2>Datei rein, <i>Preis raus</i></h2><p>Für fertige STL-Dateien rechnet die Seite sofort einen Richtpreis aus. Design und Konstruktion gibt es auf Anfrage.</p></div>
+  <div class="rg">
+    <div id="ablage"><canvas id="rc" role="img" aria-label="Vorschau der Druckdatei"></canvas>
+      <div class="leiste"><span><b id="rName">Beispielteil: Winkel</b><br><span id="rMass"></span></span>
+        <label class="btn" for="rDatei">STL-Datei wählen<input type="file" id="rDatei" accept=".stl"></label></div>
+      <p class="meld" id="rFehl" role="alert" hidden></p></div>
+    <div class="rw">
+      <fieldset><legend>Filament</legend><div class="wahl" id="rFil"></div><p class="kl2" id="rInfo"></p></fieldset>
+      <div><div class="kopf"><b>Farbe</b><span id="rFarbe"></span></div><div class="punkte" id="rPunkte"></div></div>
+      <div class="zwei"><label>Wofür ist das Teil?<select id="rFuell"></select></label>
+      <label>Stückzahl<input id="rStk" type="number" min="1" max="50" value="1" inputmode="numeric"></label></div>
+      <p class="kl2" id="rStark" style="margin:-14px 0 0"></p>
+      <dl id="rErg"><div><dt>Einrichtung, einmalig</dt><dd id="rF"></dd></div><div><dt>Je Stück</dt><dd id="rJ"></dd></div><div class="gross"><dt>Richtpreis</dt><dd id="rP"></dd></div></dl>
+      <button class="btn" id="rAnfr" type="button">Druck anfragen</button>
+      <p class="kl2">Automatisch geschätzt, zzgl. Versand, mit Beispielpreisen. Pablos Atelier prüft die Datei und bestätigt den Preis, erst dann wird bestellt. Deine Datei bleibt bis dahin auf deinem Gerät.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="anfrage"><div class="wrap">
+  <div><h2>Schreib, was du <i>brauchst</i></h2><p>Ein paar Sätze reichen. Maße helfen, müssen aber noch nicht stimmen. Du bekommst zuerst einen Preis und entscheidest dann.</p></div>
+  <form id="form">
+    <fieldset><legend>Worum geht es?</legend><div class="wahl" id="arten"></div></fieldset>
+    <label>Beschreibung<textarea id="f-text" maxlength="4000" rows="5" required placeholder="Zum Beispiel: Halter für zwei Controller, Regalbrett ist 18 mm dick"></textarea></label>
+    <div class="zwei"><label>Farbe<select id="f-farbe"></select></label><label>E-Mail<input id="f-mail" type="email" autocomplete="email" required></label></div>
+    <label class="falle" aria-hidden="true" for="f-web">Webseite<input id="f-web" tabindex="-1" autocomplete="off"></label>
+    <button class="btn" id="fSenden" type="submit">Anfrage senden</button>
+    <p class="kl2">Wir nutzen deine Angaben nur für die Antwort. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+    <p class="meld" id="fMeld" role="status" hidden></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="logo">Pablos <i>Atelier</i></span><div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="versand.html">Versand und Zahlung</a><a href="widerruf.html">Widerrufsbelehrung</a><a href="widerruf.html#online"><b>Vertrag widerrufen</b></a></div>
+<small>Produktbilder sind Computerbilder nach dem echten Modell, das Wohnzimmerbild ist KI-generiert.<span class="nur-vorschau"> Vorschau: Bestellungen, Zahlungen und Anfragen sind noch nicht angeschlossen.</span></small></div></footer>
+
+<dialog id="tasche" aria-labelledby="tT">
+  <div class="kopf"><h3 id="tT">Deine Tasche</h3><button class="zu" type="button" aria-label="Schließen">×</button></div>
+  <p class="meld" id="tMeld" role="status" hidden></p>
+  <div id="tList"></div>
+  <div id="tUnten" hidden>
+    <form id="gForm" novalidate><label for="gCode">Gutscheincode<input id="gCode" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="gKnopf" type="submit">Einlösen</button></form>
+    <p class="gmeld" id="gMeld" role="status" hidden></p>
+    <div id="tSummen"></div>
+    <button class="link kl2" id="gAus" type="button" hidden>Gutschein entfernen</button>
+    <p class="kl2" id="tFrei" hidden></p>
+    <button class="btn" id="zurKasse" type="button">Zur Kasse</button>
+  </div>
+</dialog>
+
+<dialog id="kasse" aria-labelledby="kT"><div class="links"><img id="kBild" alt=""></div><div class="rechts">
+  <div class="kopf"><h2 id="kT">Kasse</h2><button class="zu" type="button" aria-label="Schließen">×</button></div>
+  <div id="kList"></div>
+  <div id="kSummen"></div>
+  <p class="kl2 steuer"></p>
+  <p class="kl2" id="kLiefer"></p>
+  <button class="btn" id="zahlen" type="button">Zahlungspflichtig bestellen</button>
+  <p class="meld" id="kMeld" role="alert" hidden></p>
+  <p class="kl2">Es gelten die <a href="agb.html">AGB</a>. Hier findest du die <a href="widerruf.html">Widerrufsbelehrung</a> und den <a href="datenschutz.html">Datenschutz</a>.</p>
+  <p class="kl2" id="kVorschau" hidden></p>
+  <button class="link" id="kZurueck" type="button">Zurück zur Tasche</button>
+</div></dialog>
+
+<noscript><style>#story,#rechner,#anfrage,#bagBtn{display:none}</style><p class="meld">Für Farbauswahl und Bestellung braucht der Shop JavaScript. Bitte schalte es in deinem Browser ein.</p></noscript>
+<script src="js/fremd/three.min.js?v=3f0c18d8e2" defer></script>
+<script src="js/einstellungen.js?v=3f0c18d8e2"></script>
+<script src="js/kern.js?v=3f0c18d8e2"></script>
+<script src="js/vorschau.js?v=3f0c18d8e2"></script>
+<script src="js/basis.js?v=3f0c18d8e2"></script>
+<script src="js/film.js?v=3f0c18d8e2"></script>
+<script src="js/produkt.js?v=3f0c18d8e2"></script>
+<script src="js/korb.js?v=3f0c18d8e2"></script>
+<script src="js/formulare.js?v=3f0c18d8e2"></script>
+<script src="js/rechner.js?v=3f0c18d8e2"></script>
+<script src="js/rechner-ansicht.js?v=3f0c18d8e2"></script>
+</body>
+</html>
